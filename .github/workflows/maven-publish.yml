@@ -26,9 +26,3 @@ jobs:
         
     - name: Build with Maven
       run: mvn compile
-    
-
-
-    - name: Build with Maven
-      run: mvn compile
-
