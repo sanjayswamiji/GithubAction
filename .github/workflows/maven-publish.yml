@@ -25,4 +25,20 @@ jobs:
         cache: maven
         
     - name: Build with Maven
-      run: mvn compile
+      run: mvn clean package
+
+    - name: Create artifact directory
+      run: mkdir -p store-artifact
+           cp target/*.jar store-artifact/
+
+    - name: Push artifact to Repo
+      run: |
+          git add -f store-artifact/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add updated java build"
+            git push origin HEAD:main
+          else
+            echo "NO artifacts changes to commit"
+          fi
+
+  
